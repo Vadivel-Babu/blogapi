@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\LikeController;
 use App\Http\Controllers\PostController;
@@ -10,6 +11,8 @@ Route::prefix('v1')->group(function () {
     // user controller
     Route::post('/register', [UserController::class, 'register']);
     Route::post('/login', [UserController::class, 'login']);
+
+    Route::apiResource('categories', CategoryController::class);
 
     Route::middleware('auth:sanctum')->group(function () {
         Route::post('/setting', [UserController::class, 'updateUserProfile']);
