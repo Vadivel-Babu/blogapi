@@ -40,7 +40,12 @@ class CommentApiTest extends TestCase
     {
         $user = User::factory()->create();
         $post = Post::factory()->create(['author_id' => $user->id]);
-        $comment = Comment::factory()->create(['comment' => 'this is old comment']);
+        $comment = Comment::factory()->create([
+            'post_id' => $post->id,
+            'user_id' => $user->id,
+            'comment' => 'this is old comment',
+        ]);
+
         $newCommentData = [
             'user_id' => $user->id,
             'comment' => 'This is new comment.',
@@ -64,7 +69,11 @@ class CommentApiTest extends TestCase
     {
         $user = User::factory()->create();
         $post = Post::factory()->create(['author_id' => $user->id]);
-        $comment = Comment::factory()->create();
+        $comment = Comment::factory()->create([
+            'post_id' => $post->id,
+            'user_id' => $user->id,
+            'comment' => 'this is old comment',
+        ]);
 
         // 2. ACT: Send a PUT request with our new data to the specific post's URL
         $response = $this
