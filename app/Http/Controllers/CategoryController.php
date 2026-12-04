@@ -8,36 +8,15 @@ use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        $category = Category::all();
+    /** Display a listing of the resource. */
+    // public function index()
+    // {
+    //     $category = Category::all();
 
-        return response()->json($category);
-    }
+    //     return response()->json($category);
+    // }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request) {}
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
+    /** Store a newly created resource in storage. */
 
     /**
      * Remove the specified resource from storage.
