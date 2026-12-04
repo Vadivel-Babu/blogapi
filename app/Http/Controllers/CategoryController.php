@@ -23,7 +23,7 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
-        $validate = $request->validate(['category' => 'required|min:5']);
+        $validate = $request->validate(['category' => 'required|min:2']);
         Category::create($validate);
 
         return response()->json([
